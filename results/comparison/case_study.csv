@@ -1,0 +1,8 @@
+method,score,rank,products_ranked
+Plain average,5.0,1.0,2540
+Half weight,5.0,1.0,2540
+Quarter weight,5.0,1.0,2540
+Shrinkage only,4.651,14.0,2540
+Quarter weight + shrinkage,4.102,19.0,2540
+Drop flagged + shrinkage,3.114,498.0,2540
+"Drop flagged, keep products with 10+ left",,,2184

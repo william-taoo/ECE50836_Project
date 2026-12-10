@@ -1,0 +1,36 @@
+Eligible: 203,303 reviews across 2,540 products (2019-01-01 to 2020-06-15, >= 10 reviews)
+Campaign products: 1,170 (46.1%)
+Products whose reviews are all flagged: 39 (all of them campaign products: True)
+Products with no flagged reviews: 916
+Overall mean rating (shrinkage target): 3.114; shrinkage strength m = 10
+
+=== Method comparison (lower campaign share / removal rate / AUC = better) ===
+Method                                       Top10 camp Top50 camp Top10 rem Top50 rem   AUC Ranked
+Plain average                                      100%       100%     45.6%     45.8%  0.84  2,540
+Half weight                                        100%       100%     45.6%     44.7%  0.76  2,540
+Quarter weight                                     100%       100%     45.6%     45.1%  0.66  2,540
+Shrinkage only                                     100%       100%     39.2%     45.0%  0.84  2,540
+Quarter weight + shrinkage                          90%        98%     36.2%     41.1%  0.66  2,540
+Drop flagged + shrinkage                            40%        24%      1.3%      3.8%  0.45  2,540
+Drop flagged, keep products with 10+ left           20%        28%      5.1%      7.1%  0.37  2,184
+(A random ranking would give about 46% campaign products in any top list.)
+
+=== Quarter weight + shrinkage, varying strength m ===
+  m =   0: top 10 campaign 100%, top 50 campaign 100%, AUC 0.66
+  m =   5: top 10 campaign 90%, top 50 campaign 98%, AUC 0.67
+  m =  10: top 10 campaign 90%, top 50 campaign 98%, AUC 0.66
+  m =  25: top 10 campaign 100%, top 50 campaign 92%, AUC 0.66
+  m =  50: top 10 campaign 100%, top 50 campaign 86%, AUC 0.66
+  m = 100: top 10 campaign 90%, top 50 campaign 84%, AUC 0.65
+
+=== Case study: B086GRV53K (rank 1 under the plain average) ===
+  44 reviews, 100% from flagged reviewers, campaign product: True, Amazon removal rate 48%
+  Plain average                                rank 1 of 2,540 (score 5.00)
+  Half weight                                  rank 1 of 2,540 (score 5.00)
+  Quarter weight                               rank 1 of 2,540 (score 5.00)
+  Shrinkage only                               rank 14 of 2,540 (score 4.65)
+  Quarter weight + shrinkage                   rank 19 of 2,540 (score 4.10)
+  Drop flagged + shrinkage                     rank 498 of 2,540 (score 3.11)
+  Drop flagged, keep products with 10+ left    not ranked (too few unflagged reviews)
+  New #1 under 'Drop flagged + shrinkage': B07WR9R399 (plain-average rank 83, 25 reviews, 0% flagged, campaign product: False)
+
