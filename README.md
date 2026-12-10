@@ -24,7 +24,7 @@ The dataset (`public_reviews_dataset_cleaned.csv`) is not included in this repo.
 python rank_products.py public_reviews_dataset_cleaned.csv
 ```
 
-Ranks products by average rating with suspected paid reviews counted at full, half and quarter weight, and reports how the top-10 and top-50 lists change.
+Ranks products by average rating with suspected paid reviews counted at full, half and quarter weight, and reports how the top-10 and top-50 lists change. Writes `rankings.csv` (change with `--output`).
 
 ### Part 2: Flag credibility
 
@@ -45,3 +45,20 @@ Compares how often Amazon removed reviews from flagged and unflagged reviewers, 
 | `fig1_removal_by_rating.png` | Removal rate by star rating and group |
 | `fig2_monthly_removal.png` | Monthly five-star removal rate |
 | `summary.txt` | Every number quoted in the report |
+
+### Part 3: Comparing ranking methods (bonus)
+
+```
+python compare_rankers.py public_reviews_dataset_cleaned.csv
+```
+
+Uses the same review window and minimum review count as `rank_products.py` (it imports them) and compares seven ways to score a product: plain average, half weight, quarter weight, shrinkage toward the overall mean, quarter weight with shrinkage, dropping flagged reviews with shrinkage, and dropping flagged reviews while keeping only products with 10+ reviews left. A better ranking puts fewer products with documented fake-review campaigns near the top. Writes to `results/comparison/`:
+
+| File | Contents |
+| --- | --- |
+| `method_comparison.csv` | Campaign-product share, Amazon removal rate and flagged share in the top 10 and top 50, plus campaign AUC, for every method |
+| `shrinkage_sensitivity.csv` | Quarter weight with shrinkage at strengths m = 0 to 100 |
+| `case_study.csv` | The plain average's #1 product followed through every method |
+| `rankings_all_methods.csv` | Score and rank of every product under every method |
+| `fig3_method_comparison.png` | Campaign products in the top 10 and top 50, by method |
+| `comparison_summary.txt` | Every number quoted in the report |
