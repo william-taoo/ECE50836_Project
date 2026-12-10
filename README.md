@@ -8,13 +8,32 @@
 
 ## Setup
 
+The dataset (`public_reviews_dataset_cleaned.csv`) is not included in this repo. Download it and place it in the project folder.
+
+Dataset Download Link: https://github.com/bretthollenbeck/fake-reviews-data
+
+Unzip the dataset and place it in the project folder.
+
 From the project folder:
 
 ```
 pip install -r requirements.txt
 ```
 
-The dataset (`public_reviews_dataset_cleaned.csv`) is not included in this repo. Download it and place it in the project folder.
+To run all:
+
+On MacOS:
+```sh
+./run_all.sh
+```
+
+On Windows, run it from Git Bash or WSL.
+
+You may need to update permissions to execute the script.
+
+```bash
+chmod +x run_all.sh
+```
 
 ## Running the analysis
 
